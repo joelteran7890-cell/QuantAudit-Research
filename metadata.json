@@ -1,0 +1,8 @@
+{
+  "name": "QuantAudit Crypto Research",
+  "description": "Motor institucional de backtesting determinista, auditoría estadística (CPCV, DSR, PSR, PBO, Monte Carlo) y evaluación multi-activo/multi-temporalidad de estrategias cuantitativas en criptoactivos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
