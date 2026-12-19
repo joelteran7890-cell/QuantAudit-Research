@@ -125,9 +125,9 @@ export function AlertsMonitorView({ universe, timeframes, onNotify }: AlertsMoni
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-800">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-semibold text-slate-100">
             Monitor de Alertas de Mercado en Tiempo Real
           </h1>
@@ -162,7 +162,7 @@ export function AlertsMonitorView({ universe, timeframes, onNotify }: AlertsMoni
       {/* Formulario nueva regla */}
       <form
         onSubmit={handleCreate}
-        className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
+        className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end"
       >
         <div>
           <label className="block text-[11px] text-slate-400 mb-1">Par</label>
@@ -239,7 +239,7 @@ export function AlertsMonitorView({ universe, timeframes, onNotify }: AlertsMoni
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Lista de reglas */}
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-100">Reglas Configuradas ({rules.length})</h2>
             <span className="text-[11px] text-slate-500">Auto-chequeo cada 60s</span>
@@ -297,7 +297,7 @@ export function AlertsMonitorView({ universe, timeframes, onNotify }: AlertsMoni
         </div>
 
         {/* Historial real de disparos */}
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="flex items-center gap-2">
             <Bell className="w-4 h-4 text-sky-400" />
             <h2 className="text-sm font-semibold text-slate-100">

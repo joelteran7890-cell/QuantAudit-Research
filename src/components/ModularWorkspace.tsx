@@ -186,9 +186,9 @@ export function ModularWorkspace({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-slate-800">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-semibold text-slate-100">
             Espacio de Trabajo Modular
           </h1>
@@ -237,7 +237,7 @@ export function ModularWorkspace({
               onDragStart={() => setDragIdx(idx)}
               onDragOver={(e) => e.preventDefault()}
               onDrop={() => handleDrop(idx)}
-              className={`p-5 bg-[#0F172A] border rounded-lg space-y-4 transition-colors ${
+              className={`min-w-0 w-full p-5 bg-[#0F172A] border rounded-lg space-y-4 transition-colors ${
                 mod.colSpan === 2 ? 'lg:col-span-2' : ''
               } ${dragIdx === idx ? 'border-sky-500/60 opacity-75' : 'border-slate-800'}`}
             >

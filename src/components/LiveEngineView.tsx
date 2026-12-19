@@ -267,9 +267,9 @@ export function LiveEngineView({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-slate-800">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <h1 className="text-2xl font-semibold text-slate-100">
             Laboratorio Walk-Forward, Estrés y Comparador
           </h1>
@@ -278,7 +278,7 @@ export function LiveEngineView({
           </p>
         </div>
 
-        <div className="flex items-center gap-1 p-1 bg-[#0F172A] border border-slate-800 rounded-lg shrink-0">
+        <div className="flex items-center gap-1 p-1 bg-[#0F172A] border border-slate-800 rounded-lg max-w-full overflow-x-auto shrink-0">
           {[
             { id: 'single', label: 'Auditoría Individual' },
             { id: 'compare', label: 'Comparador (5x)' },
@@ -300,7 +300,7 @@ export function LiveEngineView({
 
       {/* Barra principal de configuración */}
       {labMode !== 'saved' && (
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-4 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
             <div>
               <label className="block text-[11px] text-slate-400 mb-1">Criptoactivo (30)</label>
@@ -529,9 +529,9 @@ export function LiveEngineView({
 
       {/* MODO INDIVIDUAL */}
       {labMode === 'single' && result && (
-        <div className="space-y-6">
+        <div className="w-full min-w-0 space-y-6">
           {/* Cabecera auditoría + acciones de guardado y exportación */}
-          <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg flex flex-wrap items-center justify-between gap-4 text-xs">
+          <div className="min-w-0 w-full p-4 bg-[#0F172A] border border-slate-800 rounded-lg flex flex-wrap items-center justify-between gap-4 text-xs">
             <div className="space-y-0.5">
               <div className="font-semibold text-slate-100">
                 {result.audit.symbol} · {result.audit.timeframe} · {result.strategy.name}
@@ -584,13 +584,13 @@ export function LiveEngineView({
             <strong>Desempeño hipotético / simulado:</strong> Los resultados históricos, métricas Walk-Forward y simulaciones Monte Carlo tienen fines exclusivamente estadísticos y educativos; no garantizan rendimientos futuros ni constituyen recomendación de inversión.
           </div>
 
-          <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
+          <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
             <EquityCurveChart series={result.equitySeries} strategyName={result.strategy.name} />
           </div>
 
           {/* KPIs + In-Sample vs Out-of-Sample + Costes */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+            <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
               <h3 className="text-sm font-semibold text-slate-100">
                 Estadísticos Auditados ({result.audit.symbol} · {result.audit.timeframe})
               </h3>
@@ -620,36 +620,38 @@ export function LiveEngineView({
               </div>
             </div>
 
-            <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+            <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
               <h3 className="text-sm font-semibold text-slate-100">
                 Estrés de Fricciones (1x / 1.5x / 2x / 3x) y Choque Flash Crash
               </h3>
-              <table className="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="py-2 pr-3">Escenario</th>
-                    <th className="py-2 px-2 text-right">Retorno</th>
-                    <th className="py-2 px-2 text-right">Sharpe</th>
-                    <th className="py-2 px-2 text-right">Max DD</th>
-                    <th className="py-2 pl-2 text-right">Cost Drag</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-800/70 font-mono tabular-nums">
-                  {result.costComparison.map((c) => (
-                    <tr key={c.multiplier}>
-                      <td className="py-2 pr-3 font-sans font-medium text-slate-200">{c.multiplier}</td>
-                      <td className="py-2 px-2 text-right text-slate-300">
-                        {c.totalReturnPct >= 0 ? '+' : ''}{c.totalReturnPct.toFixed(1)}%
-                      </td>
-                      <td className={`py-2 px-2 text-right font-semibold ${c.netSharpe >= 0.6 ? 'text-emerald-400' : c.netSharpe < 0 ? 'text-rose-400' : 'text-slate-300'}`}>
-                        {c.netSharpe.toFixed(2)}
-                      </td>
-                      <td className="py-2 px-2 text-right text-rose-400">-{c.maxDrawdownPct.toFixed(2)}%</td>
-                      <td className="py-2 pl-2 text-right text-slate-400">{c.feeDragPct.toFixed(1)}%</td>
+              <div className="w-full overflow-x-auto">
+                <table className="w-full text-left text-xs border-collapse">
+                  <thead>
+                    <tr className="border-b border-slate-800 text-slate-400">
+                      <th className="py-2 pr-3">Escenario</th>
+                      <th className="py-2 px-2 text-right">Retorno</th>
+                      <th className="py-2 px-2 text-right">Sharpe</th>
+                      <th className="py-2 px-2 text-right">Max DD</th>
+                      <th className="py-2 pl-2 text-right">Cost Drag</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody className="divide-y divide-slate-800/70 font-mono tabular-nums">
+                    {result.costComparison.map((c) => (
+                      <tr key={c.multiplier}>
+                        <td className="py-2 pr-3 font-sans font-medium text-slate-200">{c.multiplier}</td>
+                        <td className="py-2 px-2 text-right text-slate-300">
+                          {c.totalReturnPct >= 0 ? '+' : ''}{c.totalReturnPct.toFixed(1)}%
+                        </td>
+                        <td className={`py-2 px-2 text-right font-semibold ${c.netSharpe >= 0.6 ? 'text-emerald-400' : c.netSharpe < 0 ? 'text-rose-400' : 'text-slate-300'}`}>
+                          {c.netSharpe.toFixed(2)}
+                        </td>
+                        <td className="py-2 px-2 text-right text-rose-400">-{c.maxDrawdownPct.toFixed(2)}%</td>
+                        <td className="py-2 pl-2 text-right text-slate-400">{c.feeDragPct.toFixed(1)}%</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
 
               <div className="pt-2 border-t border-slate-800 text-xs text-slate-400">
                 Choque sintético Flash Crash (-18% / -22%):{' '}
@@ -663,53 +665,55 @@ export function LiveEngineView({
           {/* Walk-Forward Multi-Fold + Split IS/OOS */}
           {result.inSampleMetrics && result.outOfSampleMetrics && (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-              <div className="lg:col-span-5 p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+              <div className="lg:col-span-5 min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
                 <h3 className="text-sm font-semibold text-slate-100">
                   Validación Causal In-Sample vs. Out-of-Sample ({result.configUsed?.trainSplitPct ?? 70}% / {100 - (result.configUsed?.trainSplitPct ?? 70)}%)
                 </h3>
-                <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
-                  <thead>
-                    <tr className="border-b border-slate-800 text-slate-400 font-sans">
-                      <th className="py-2">Métrica</th>
-                      <th className="py-2 text-right">In-Sample</th>
-                      <th className="py-2 text-right text-sky-400">Out-of-Sample</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/70">
-                    <tr>
-                      <td className="py-2 font-sans text-slate-400">Velas</td>
-                      <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.bars}</td>
-                      <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.bars}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-sans text-slate-400">Sharpe Neto</td>
-                      <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.netSharpe.toFixed(2)}</td>
-                      <td className="py-2 text-right text-sky-300 font-semibold">{result.outOfSampleMetrics.netSharpe.toFixed(2)}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-sans text-slate-400">Sortino</td>
-                      <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.sortino.toFixed(2)}</td>
-                      <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.sortino.toFixed(2)}</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-sans text-slate-400">Retorno Tramo</td>
-                      <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.totalReturnPct.toFixed(1)}%</td>
-                      <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.totalReturnPct.toFixed(1)}%</td>
-                    </tr>
-                    <tr>
-                      <td className="py-2 font-sans text-slate-400">Max Drawdown</td>
-                      <td className="py-2 text-right text-rose-400">-{result.inSampleMetrics.maxDrawdownPct.toFixed(2)}%</td>
-                      <td className="py-2 text-right text-rose-400">-{result.outOfSampleMetrics.maxDrawdownPct.toFixed(2)}%</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
+                    <thead>
+                      <tr className="border-b border-slate-800 text-slate-400 font-sans">
+                        <th className="py-2">Métrica</th>
+                        <th className="py-2 text-right">In-Sample</th>
+                        <th className="py-2 text-right text-sky-400">Out-of-Sample</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/70">
+                      <tr>
+                        <td className="py-2 font-sans text-slate-400">Velas</td>
+                        <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.bars}</td>
+                        <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.bars}</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 font-sans text-slate-400">Sharpe Neto</td>
+                        <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.netSharpe.toFixed(2)}</td>
+                        <td className="py-2 text-right text-sky-300 font-semibold">{result.outOfSampleMetrics.netSharpe.toFixed(2)}</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 font-sans text-slate-400">Sortino</td>
+                        <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.sortino.toFixed(2)}</td>
+                        <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.sortino.toFixed(2)}</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 font-sans text-slate-400">Retorno Tramo</td>
+                        <td className="py-2 text-right text-slate-200">{result.inSampleMetrics.totalReturnPct.toFixed(1)}%</td>
+                        <td className="py-2 text-right text-sky-300">{result.outOfSampleMetrics.totalReturnPct.toFixed(1)}%</td>
+                      </tr>
+                      <tr>
+                        <td className="py-2 font-sans text-slate-400">Max Drawdown</td>
+                        <td className="py-2 text-right text-rose-400">-{result.inSampleMetrics.maxDrawdownPct.toFixed(2)}%</td>
+                        <td className="py-2 text-right text-rose-400">-{result.outOfSampleMetrics.maxDrawdownPct.toFixed(2)}%</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
 
-              <div className="lg:col-span-7 p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+              <div className="lg:col-span-7 min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
                 <h3 className="text-sm font-semibold text-slate-100">
                   Desglose Walk-Forward Multi-Ventana ({result.walkForwardFolds?.length ?? 0} Folds)
                 </h3>
-                <div className="overflow-x-auto">
+                <div className="w-full overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
                     <thead>
                       <tr className="border-b border-slate-800 text-slate-400 font-sans">
@@ -747,11 +751,11 @@ export function LiveEngineView({
 
           {/* Monte Carlo + Distribución real de trades */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
+            <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
               <MonteCarloDistributionChart mc={result.strategy.monteCarlo} />
             </div>
 
-            <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+            <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
               <h3 className="text-sm font-semibold text-slate-100">Distribución Real de Retornos por Trade</h3>
               <TradeDistributionChart trades={result.trades ?? []} />
             </div>
@@ -759,14 +763,14 @@ export function LiveEngineView({
 
           {/* Registro de operaciones cerradas reales */}
           {result.trades && result.trades.length > 0 && (
-            <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
-              <div className="flex items-center justify-between">
+            <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="text-sm font-semibold text-slate-100">
                   Registro Reciente de Operaciones ({result.trades.length} mostradas)
                 </h3>
                 <span className="text-xs text-slate-500">Precios reales de cierre y causalidad t → t+1</span>
               </div>
-              <div className="overflow-x-auto max-h-72 overflow-y-auto">
+              <div className="w-full overflow-x-auto max-h-72 overflow-y-auto">
                 <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
                   <thead className="sticky top-0 bg-[#0F172A]">
                     <tr className="border-b border-slate-800 text-slate-400 font-sans">
@@ -837,12 +841,13 @@ export function LiveEngineView({
 
           {compareCurves.length > 0 && (
             <>
-              <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
+              <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
                 <ComparativeEquityChart curves={compareCurves} />
               </div>
 
-              <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
+              <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg">
+                <div className="w-full overflow-x-auto">
+                  <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="border-b border-slate-800 text-slate-400">
                       <th className="py-2 pr-3">Estrategia</th>
@@ -872,7 +877,8 @@ export function LiveEngineView({
                       </tr>
                     ))}
                   </tbody>
-                </table>
+                  </table>
+                </div>
               </div>
             </>
           )}
@@ -881,7 +887,7 @@ export function LiveEngineView({
 
       {/* MODO GUARDADOS */}
       {labMode === 'saved' && (
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-sm font-semibold text-slate-100">
               Historial de Backtests Guardados ({savedRuns.length})
@@ -895,7 +901,7 @@ export function LiveEngineView({
               No hay simulaciones guardadas todavía. Ejecuta una auditoría individual y pulsa "Guardar".
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="w-full overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-slate-800 text-slate-400">

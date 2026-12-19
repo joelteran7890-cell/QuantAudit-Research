@@ -24,10 +24,10 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
     .filter((x): x is StrategyFullDossier => Boolean(x));
 
   return (
-    <div className="space-y-8">
+    <div className="w-full min-w-0 space-y-8">
       {/* Selector superior de estrategia */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
-        <div className="space-y-1">
+        <div className="min-w-0 space-y-1">
           <div className="text-xs text-slate-400">
             Ficha Técnica #{s.rank} · {s.pillar} · {s.auditedSymbolsCount} activos · {s.auditedBarsTotal.toLocaleString('en-US')} velas auditadas
           </div>
@@ -74,7 +74,7 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
 
       {/* Comparativa interactiva lado a lado de hasta 3 fichas reales */}
       {compareOpen && (
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             {[
               { val: compareA, set: setCompareA, label: 'Estrategia A' },
@@ -98,7 +98,7 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
             ))}
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse font-mono tabular-nums">
               <thead>
                 <tr className="border-b border-slate-800 text-slate-400 font-sans">
@@ -139,9 +139,9 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
 
       {/* Formulación + Auditoría Proxy */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
           <div className="text-xs font-medium text-slate-400">Formulación Matemática y Lógica Económica</div>
-          <div className="p-3 bg-[#090D16] border border-slate-800 rounded font-mono text-xs text-slate-200 overflow-x-auto">
+          <div className="w-full max-w-full p-3 bg-[#090D16] border border-slate-800 rounded font-mono text-xs text-slate-200 overflow-x-auto">
             {s.formulaLatex}
           </div>
           <p className="text-sm text-slate-300 leading-relaxed">{s.economicLogic}</p>
@@ -151,7 +151,7 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
           </div>
         </div>
 
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
           <div className="text-xs font-medium text-slate-400">Auditoría de Datos, Proxy y Debilidades</div>
           <div className="space-y-2 text-xs">
             <div>
@@ -184,7 +184,7 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
       </div>
 
       {/* 23 Métricas completas */}
-      <div className="bg-[#0F172A] border border-slate-800 rounded-lg p-5">
+      <div className="min-w-0 w-full bg-[#0F172A] border border-slate-800 rounded-lg p-5">
         <h2 className="text-sm font-semibold text-slate-100 mb-4">
           Métricas Netas, Control contra Falsos Descubrimientos y Pruebas de Estrés
         </h2>
@@ -224,16 +224,16 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
 
       {/* Monte Carlo + Regímenes */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <h2 className="text-sm font-semibold text-slate-100">
             Simulación de Monte Carlo (2,000 iteraciones Block Bootstrap)
           </h2>
           <MonteCarloDistributionChart mc={s.monteCarlo} />
         </div>
 
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <h2 className="text-sm font-semibold text-slate-100">Desempeño por Régimen de Mercado</h2>
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-800 text-slate-400">
@@ -272,11 +272,11 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
 
       {/* Desglose por temporalidad (1m a 1w) y por activo */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
           <h2 className="text-sm font-semibold text-slate-100">
             Desglose por Temporalidad (1m – 1w en BTCUSDT)
           </h2>
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-800 text-slate-400">
@@ -308,11 +308,11 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
           </div>
         </div>
 
-        <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
+        <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-3">
           <h2 className="text-sm font-semibold text-slate-100">
             Desglose Multi-Activo (Núcleo Líquido en 4h)
           </h2>
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-slate-800 text-slate-400">

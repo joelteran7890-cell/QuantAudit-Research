@@ -4,12 +4,20 @@ import type {
   SavedBacktestRecord,
   WorkspaceModule,
 } from '../types';
+import {
+  DEFAULT_TERMUX_CONFIG,
+  parseAndSanitizeTermuxJson,
+  type TermuxBotConfig,
+} from './termuxBotConfig';
 
 const KEYS = {
   savedBacktests: 'qa_saved_backtests_v1',
   workspace: 'qa_workspace_modules_v1',
   alerts: 'qa_alerts_store_v1',
   legalConsent: 'qa_legal_consent_v1',
+  termuxBotConfig: 'qa_termux_bot_config_v1',
+  termuxBotChecklist: 'qa_termux_bot_checklist_v1',
+  termuxBridgeUrl: 'qa_termux_bridge_url_v1',
 } as const;
 
 export const LEGAL_TERMS_VERSION = '2026-12-v1';
@@ -147,12 +155,50 @@ export function saveLegalConsent(): LegalConsentRecord {
   return rec;
 }
 
+// --- Termux Bot Config (Per-Browser Isolated, NO API Secrets) ---
+export function loadTermuxBotConfigLocal(): TermuxBotConfig {
+  if (typeof window === 'undefined') return DEFAULT_TERMUX_CONFIG;
+  try {
+    const raw = window.localStorage.getItem(KEYS.termuxBotConfig);
+    if (!raw) return DEFAULT_TERMUX_CONFIG;
+    const { config } = parseAndSanitizeTermuxJson(raw);
+    return config ?? DEFAULT_TERMUX_CONFIG;
+  } catch {
+    return DEFAULT_TERMUX_CONFIG;
+  }
+}
+
+export function saveTermuxBotConfigLocal(config: TermuxBotConfig): void {
+  writeLocal(KEYS.termuxBotConfig, config);
+}
+
+export function loadTermuxChecklistLocal(): Record<string, boolean> {
+  const rec = readLocal<Record<string, boolean>>(KEYS.termuxBotChecklist, {});
+  return rec && typeof rec === 'object' && !Array.isArray(rec) ? rec : {};
+}
+
+export function saveTermuxChecklistLocal(state: Record<string, boolean>): void {
+  writeLocal(KEYS.termuxBotChecklist, state);
+}
+
+export function loadTermuxBridgeUrlLocal(): string {
+  const url = readLocal<string>(KEYS.termuxBridgeUrl, '');
+  return typeof url === 'string' ? url : '';
+}
+
+export function saveTermuxBridgeUrlLocal(url: string): void {
+  writeLocal(KEYS.termuxBridgeUrl, url.trim().slice(0, 200));
+}
+
 export function clearAllLocalUserData(): void {
   if (typeof window === 'undefined') return;
   try {
     window.localStorage.removeItem(KEYS.savedBacktests);
     window.localStorage.removeItem(KEYS.workspace);
     window.localStorage.removeItem(KEYS.alerts);
+    window.localStorage.removeItem(KEYS.termuxBotConfig);
+    window.localStorage.removeItem(KEYS.termuxBotChecklist);
+    window.localStorage.removeItem(KEYS.termuxBridgeUrl);
   } catch {
     // Ignore storage removal errors safely
   }

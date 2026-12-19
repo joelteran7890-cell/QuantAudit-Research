@@ -45,9 +45,9 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
   const discardedCount = overview.rankings.filter((r) => r.verdict === 'DESCARTADA POR SOBREAJUSTE / COSTOS').length;
 
   return (
-    <div className="space-y-8">
+    <div className="w-full min-w-0 space-y-8">
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-800">
-        <div className="space-y-1.5 max-w-2xl">
+        <div className="min-w-0 space-y-1.5 max-w-2xl">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-100">
             Ranking Global y Auditoría Multi-Estrategia
           </h1>
@@ -55,34 +55,34 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
             Evaluación causal estricta (t → t+1) ordenada por Deflated Sharpe Ratio (DSR), Sharpe neto, Calmar y estabilidad transversal.
           </p>
         </div>
-        <div className="text-xs text-slate-400 font-mono tabular-nums whitespace-nowrap">
+        <div className="text-xs text-slate-400 font-mono tabular-nums sm:whitespace-nowrap">
           {overview.universeCount} Activos · {overview.timeframesCount} Temporalidades (1m–1w) · N = {overview.totalVariantsTestedN} variantes
         </div>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Estrategias Evaluadas</div>
           <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-slate-100">
             {overview.rankings.length}
           </div>
           <div className="mt-1 text-xs text-slate-500">5 pilares de investigación</div>
         </div>
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Robustas (Paper Trading)</div>
           <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-emerald-400">
             {robustCount}
           </div>
           <div className="mt-1 text-xs text-slate-500">DSR ≥ 0.72 · PBO ≤ 0.35</div>
         </div>
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Condicionales (Régimen/TF)</div>
           <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-amber-400">
             {conditionalCount}
           </div>
           <div className="mt-1 text-xs text-slate-500">Válidas bajo filtro estricto</div>
         </div>
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Descartadas (Sobreajuste/Costos)</div>
           <div className="mt-1 text-2xl font-mono font-semibold tabular-nums text-rose-400">
             {discardedCount}
@@ -123,8 +123,8 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
         <strong>Desempeño hipotético auditado:</strong> El ranking global y los portafolios combinados provienen de simulaciones históricas retrospectivas con costes modelados; su finalidad es exclusivamente de investigación cuantitativa, sin constituir asesoría financiera.
       </div>
 
-      <div className="bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="overflow-x-auto">
+      <div className="min-w-0 w-full bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
+        <div className="w-full overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-800 text-[11px] font-medium text-slate-400">
@@ -212,7 +212,7 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
           {overview.portfolioCombos.map((combo) => (
             <div
               key={combo.comboId}
-              className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4"
+              className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4"
             >
               <div className="space-y-1">
                 <h3 className="text-sm font-semibold text-slate-100">{combo.name}</h3>
@@ -273,7 +273,7 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
         </div>
       </div>
 
-      <div className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
+      <div className="min-w-0 w-full bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
         <div>
           <h2 className="text-base font-semibold text-slate-100">
             Matriz de Correlación de Retornos entre Estrategias
@@ -283,7 +283,7 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
           </p>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="w-full overflow-x-auto">
           <table className="text-[11px] font-mono tabular-nums border-collapse">
             <thead>
               <tr>

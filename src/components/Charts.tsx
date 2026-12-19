@@ -73,7 +73,7 @@ export function EquityCurveChart({ series, strategyName }: EquityCurveChartProps
   };
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 w-full space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-4 text-xs">
         <div className="flex flex-wrap items-center gap-4 text-slate-300">
           <span className="font-medium text-emerald-400">— {strategyName}</span>
@@ -96,7 +96,7 @@ export function EquityCurveChart({ series, strategyName }: EquityCurveChartProps
       <div className="w-full overflow-x-auto">
         <svg
           viewBox={`0 0 ${width} ${eqHeight + ddHeight + 16}`}
-          className="w-full h-auto select-none touch-none"
+          className="w-full max-w-full h-auto block select-none touch-pan-y"
           onMouseLeave={() => setHoverIdx(null)}
           onMouseMove={(e) => handlePointer(e.clientX, e.currentTarget.getBoundingClientRect())}
           onTouchMove={(e) => {
@@ -216,8 +216,8 @@ export function RealRiskReturnScatterChart({ rankings, onSelectStrategy }: RealR
   const yOf = (cagr: number) => padT + ((maxCagr - cagr) / Math.max(1, maxCagr - minCagr)) * plotH;
 
   return (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between text-xs min-h-[20px]">
+    <div className="min-w-0 w-full space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs min-h-[20px]">
         <span className="text-slate-400">Eje X: Max Drawdown real (%) · Eje Y: CAGR real (%)</span>
         {hovered ? (
           <span className="font-mono tabular-nums text-sky-300">
@@ -228,7 +228,8 @@ export function RealRiskReturnScatterChart({ rankings, onSelectStrategy }: RealR
         )}
       </div>
 
-      <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto select-none">
+      <div className="w-full overflow-x-auto">
+        <svg viewBox={`0 0 ${width} ${height}`} className="w-full max-w-full h-auto block select-none">
         {[0, 0.5, 1].map((t) => {
           const valY = minCagr + (maxCagr - minCagr) * t;
           const y = yOf(valY);
@@ -283,7 +284,8 @@ export function RealRiskReturnScatterChart({ rankings, onSelectStrategy }: RealR
             </g>
           );
         })}
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }
@@ -296,7 +298,7 @@ export function MonteCarloDistributionChart({ mc }: MonteCarloDistributionChartP
   const maxCount = Math.max(...mc.histogramBins.map((b) => b.count), 1);
 
   return (
-    <div className="space-y-4">
+    <div className="min-w-0 w-full space-y-4">
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pb-3 border-b border-slate-800">
         <div>
           <div className="text-[11px] text-slate-400">Retorno P05</div>
@@ -392,7 +394,7 @@ export function TradeDistributionChart({ trades }: TradeDistributionChartProps) 
   const maxC = Math.max(...bins.map((b) => b.count), 1);
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 w-full space-y-3">
       <div className="h-32 flex items-end gap-1.5 pt-2">
         {bins.map((bin, i) => {
           const h = Math.max(5, Math.round((bin.count / maxC) * 100));
@@ -462,7 +464,7 @@ export function ComparativeEquityChart({ curves }: { curves: ComparativeCurveIte
   const activeIndex = hoverIdx !== null ? Math.min(minLen - 1, hoverIdx) : minLen - 1;
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 w-full space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-4">
           {normalized.map((c) => (
@@ -477,9 +479,10 @@ export function ComparativeEquityChart({ curves }: { curves: ComparativeCurveIte
         </span>
       </div>
 
-      <svg
-        viewBox={`0 0 ${width} ${height}`}
-        className="w-full h-auto select-none touch-none"
+      <div className="w-full overflow-x-auto">
+        <svg
+          viewBox={`0 0 ${width} ${height}`}
+          className="w-full max-w-full h-auto block select-none touch-pan-y"
         onMouseLeave={() => setHoverIdx(null)}
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
@@ -519,7 +522,8 @@ export function ComparativeEquityChart({ curves }: { curves: ComparativeCurveIte
           strokeOpacity="0.4"
           strokeDasharray="2 2"
         />
-      </svg>
+        </svg>
+      </div>
     </div>
   );
 }

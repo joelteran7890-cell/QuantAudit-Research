@@ -18,7 +18,8 @@ export type NavTabId =
   | 'workspace'
   | 'alerts'
   | 'audit'
-  | 'python';
+  | 'python'
+  | 'termux_bot';
 
 export interface AssetInfo {
   symbol: string;

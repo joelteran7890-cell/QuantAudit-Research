@@ -54,10 +54,10 @@ export function OverviewDashboard({
   }, [focusSymbol, focusTf]);
 
   return (
-    <div className="space-y-8">
+    <div className="w-full min-w-0 space-y-8">
       {/* Cabecera ejecutiva */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-slate-800">
-        <div className="space-y-1.5">
+        <div className="min-w-0 space-y-1.5">
           <h1 className="text-2xl font-semibold tracking-tight text-slate-100">
             Terminal de Investigación Cuantitativa
           </h1>
@@ -80,9 +80,9 @@ export function OverviewDashboard({
 
       {/* Tira KPI de 4 columnas reales */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Líder DSR Global</span>
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+          <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
+            <span className="truncate">Líder DSR Global</span>
             <InfoTooltip
               title="Deflated Sharpe Ratio (DSR)"
               body="Probabilidad ajustada por múltiples pruebas (N=52 variantes) de que el Sharpe neto real no sea producto del azar."
@@ -96,7 +96,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Estrategias Robustas</div>
           <div className="mt-1.5 text-2xl font-mono font-semibold tabular-nums text-slate-100">
             {robustCount} / {overview.rankings.length}
@@ -106,7 +106,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Cobertura Auditada</div>
           <div className="mt-1.5 text-2xl font-mono font-semibold tabular-nums text-sky-400">
             {overview.universeCount} × {overview.timeframesCount}
@@ -116,7 +116,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
+        <div className="min-w-0 p-4 bg-[#0F172A] border border-slate-800 rounded-lg">
           <div className="text-xs text-slate-400">Mejor Portafolio Combinado</div>
           <div className="mt-1.5 text-2xl font-mono font-semibold tabular-nums text-emerald-400">
             Sharpe {overview.portfolioCombos[0]?.netSharpe.toFixed(2) ?? '—'}
@@ -127,9 +127,24 @@ export function OverviewDashboard({
         </div>
       </div>
 
+      {/* Tarjeta compacta de apoyo opcional */}
+      <div className="w-full border border-slate-700/80 bg-slate-900/70 rounded-lg px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center sm:text-left">
+        <p className="text-sm text-slate-200">
+          ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
+        </p>
+        <a
+          href="https://launch.o1.exchange/token/0x17b2e72f12afb24a01ef5ccd19af84bae22e1601?chain=8453"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center px-3.5 py-1.5 rounded-md text-xs sm:text-sm font-medium bg-emerald-600/20 border border-emerald-500/45 text-emerald-300 hover:bg-emerald-600/30 hover:text-white transition-colors whitespace-nowrap shrink-0"
+        >
+          Apoyar proyecto (Token en Base) ↗
+        </a>
+      </div>
+
       {/* Mapa Riesgo/Retorno Real + Monitor Spot en Vivo */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+        <div className="lg:col-span-7 min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-100">
@@ -157,7 +172,7 @@ export function OverviewDashboard({
           </div>
         </div>
 
-        <div className="lg:col-span-5 p-5 bg-[#0F172A] border border-slate-800 rounded-lg flex flex-col space-y-4">
+        <div className="lg:col-span-5 min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg flex flex-col space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-slate-100">Mercado Spot en Tiempo Real</h2>
@@ -209,9 +224,9 @@ export function OverviewDashboard({
       </div>
 
       {/* Escáner de Señales Causales en Vivo sobre el activo seleccionado */}
-      <div className="p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
+      <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-slate-100">
               Escáner de Señales en Vivo ({focusSymbol} · {focusTf})
             </h2>
@@ -256,7 +271,7 @@ export function OverviewDashboard({
         {rankingLoading && !liveRanking ? (
           <div className="py-8 text-center text-xs text-slate-500">Evaluando las 13 estrategias en velas recientes...</div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="w-full overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-slate-800 text-[11px] text-slate-400">

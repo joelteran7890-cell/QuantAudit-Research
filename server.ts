@@ -17,6 +17,7 @@ import {
   UNIVERSE_30,
 } from './server/marketData.ts';
 import { getStrategySnapshotSignal, STRATEGY_METADATA } from './server/quantStrategies.ts';
+import { evaluateTermuxCombo, type EvaluateComboPayload } from './server/termuxEvaluator.ts';
 import type {
   BacktestRunConfig,
   LiveBacktestResponse,
@@ -302,6 +303,51 @@ async function startServer() {
       res.json({ files: payload });
     } catch (err) {
       res.status(500).json({ error: err instanceof Error ? err.message : 'Error leyendo archivos Python' });
+    }
+  });
+
+  app.get('/api/termux/download', (req, res) => {
+    const fileKey = String(req.query.file || '');
+    const allowlist: Record<string, { diskName: string; downloadName: string; contentType: string }> = {
+      script: {
+        diskName: 'bot_matriz_v5_termux.py',
+        downloadName: 'bot_matriz_v5_termux.py',
+        contentType: 'text/x-python; charset=utf-8',
+      },
+      guide: {
+        diskName: 'Instrucciones_Termux_Matriz_V5.md',
+        downloadName: 'Instrucciones_Termux_Matriz_V5.md',
+        contentType: 'text/markdown; charset=utf-8',
+      },
+    };
+    const entry = allowlist[fileKey];
+    if (!entry) {
+      res.status(400).json({ error: 'Archivo solicitado no válido.' });
+      return;
+    }
+    const targetPath = path.resolve(process.cwd(), 'server', 'termux', entry.diskName);
+    if (!fs.existsSync(targetPath)) {
+      res.status(404).json({ error: 'Archivo no encontrado.' });
+      return;
+    }
+    res.setHeader('Content-Type', entry.contentType);
+    res.setHeader('Content-Disposition', `attachment; filename="${entry.downloadName}"`);
+    res.sendFile(targetPath);
+  });
+
+  app.post('/api/termux/evaluate-combo', computeRateLimit, async (req, res) => {
+    try {
+      const body = req.body as EvaluateComboPayload;
+      if (!body || !body.config) {
+        res.status(400).json({ error: 'Configuración de combinación inválida.' });
+        return;
+      }
+      const result = await evaluateTermuxCombo(body);
+      res.json(result);
+    } catch (err) {
+      res.status(500).json({
+        error: err instanceof Error ? err.message : 'Error simulando la combinación en datos reales',
+      });
     }
   });
 

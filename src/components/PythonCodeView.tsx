@@ -44,7 +44,7 @@ export function PythonCodeView() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 space-y-6">
       <div className="pb-5 border-b border-slate-800 space-y-1">
         <h1 className="text-2xl font-semibold text-slate-100">
           Arquitectura Modular en Python (Lista para Producción)
@@ -90,8 +90,8 @@ export function PythonCodeView() {
         </div>
       </div>
 
-      <div className="bg-[#050810] text-slate-100 border border-slate-800 rounded-lg overflow-hidden">
-        <pre className="p-5 text-xs font-mono leading-relaxed overflow-x-auto max-h-[640px]">
+      <div className="min-w-0 w-full bg-[#050810] text-slate-100 border border-slate-800 rounded-lg overflow-hidden">
+        <pre className="w-full p-5 text-xs font-mono leading-relaxed overflow-x-auto max-h-[640px]">
           <code>{current?.content ?? 'Cargando módulo...'}</code>
         </pre>
       </div>

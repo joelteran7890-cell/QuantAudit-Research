@@ -12,6 +12,7 @@ import {
   LayoutGrid,
   Layers,
   Menu,
+  Terminal,
   X,
 } from 'lucide-react';
 import { AlertsMonitorView } from './components/AlertsMonitorView';
@@ -24,6 +25,7 @@ import { ModularWorkspace } from './components/ModularWorkspace';
 import { OverviewDashboard } from './components/OverviewDashboard';
 import { PythonCodeView } from './components/PythonCodeView';
 import { RankingView } from './components/RankingView';
+import { TermuxBotView } from './components/TermuxBotView';
 import {
   loadLegalConsent,
   saveLegalConsent,
@@ -45,6 +47,7 @@ const NAV_TABS: { id: NavTabId; label: string; icon: typeof Activity }[] = [
   { id: 'alerts', label: 'Alertas', icon: Bell },
   { id: 'audit', label: 'Datos', icon: Database },
   { id: 'python', label: 'Python', icon: Code2 },
+  { id: 'termux_bot', label: 'Bot Termux', icon: Terminal },
 ];
 
 export default function App() {
@@ -139,31 +142,31 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090D16] text-slate-100">
+    <div className="min-h-screen w-full overflow-x-clip flex flex-col bg-[#090D16] text-slate-100">
       {/* Top Bar Contract: 3 zonas en una sola fila limpia */}
-      <header className="sticky top-0 z-30 safe-pt bg-[#090D16]/95 backdrop-blur border-b border-slate-800">
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 w-full max-w-full overflow-x-clip safe-pt bg-[#090D16]/95 backdrop-blur border-b border-slate-800">
+        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2 sm:gap-4">
           {/* Izquierda: Wordmark + Toggle móvil */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 min-w-0 shrink">
             <button
               type="button"
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-label="Abrir navegación"
-              className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+              className="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 shrink-0 cursor-pointer"
             >
               {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('overview')}
-              className="text-sm sm:text-base font-bold tracking-tight text-slate-100 whitespace-nowrap shrink-0 cursor-pointer"
+              className="text-xs sm:text-base font-bold tracking-tight text-slate-100 truncate cursor-pointer"
             >
               QuantAudit Research
             </button>
           </div>
 
           {/* Centro: Navegación horizontal en escritorio */}
-          <nav className="hidden lg:flex items-center gap-1 overflow-x-auto">
+          <nav className="hidden lg:flex items-center justify-center gap-0.5 xl:gap-1 min-w-0 flex-1 overflow-x-auto">
             {NAV_TABS.map((tab) => {
               const Icon = tab.icon;
               const active = activeTab === tab.id;
@@ -172,7 +175,7 @@ export default function App() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-2 xl:px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? 'bg-slate-800 text-white'
                       : 'text-slate-400 hover:text-slate-100 hover:bg-slate-800/50'
@@ -186,11 +189,11 @@ export default function App() {
           </nav>
 
           {/* Derecha: Manual + Acción principal */}
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setManualOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium bg-[#0F172A] border border-slate-800 rounded-lg text-slate-300 hover:text-white hover:border-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs font-medium bg-[#0F172A] border border-slate-800 rounded-lg text-slate-300 hover:text-white hover:border-slate-700 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <BookOpen className="w-3.5 h-3.5 text-sky-400" />
               <span className="hidden sm:inline">Manual</span>
@@ -208,10 +211,11 @@ export default function App() {
             <button
               type="button"
               onClick={() => setActiveTab('lab')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <FlaskConical className="w-3.5 h-3.5" />
-              <span>Lanzar Backtest</span>
+              <FlaskConical className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">Backtest</span>
+              <span className="hidden sm:inline">Lanzar Backtest</span>
             </button>
           </div>
         </div>
@@ -244,10 +248,17 @@ export default function App() {
       </header>
 
       {/* Contenido principal */}
-      <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 py-6 safe-pb">
+      <main className="flex-1 w-full min-w-0 max-w-[1440px] mx-auto px-4 sm:px-6 py-6 safe-pb">
         {activeTab === 'python' && <PythonCodeView />}
+        {activeTab === 'termux_bot' && (
+          <TermuxBotView
+            key={`bot-${dataResetVersion}`}
+            universe={overview?.universe ?? []}
+            onNotify={pushToast}
+          />
+        )}
 
-        {activeTab !== 'python' && loading && !overview && (
+        {activeTab !== 'python' && activeTab !== 'termux_bot' && loading && !overview && (
           <div className="space-y-4">
             <div className="p-6 bg-[#0F172A] border border-slate-800 rounded-lg text-sm text-slate-300">
               Descargando históricos completos desde Binance Vision (Spot, USD-M Perpetuos y Funding Rates) y ejecutando batería de auditoría estadística (CPCV, DSR, PBO, Monte Carlo 2,000x)...
@@ -260,7 +271,7 @@ export default function App() {
           </div>
         )}
 
-        {activeTab !== 'python' && error && (
+        {activeTab !== 'python' && activeTab !== 'termux_bot' && error && (
           <div className="p-6 bg-rose-500/10 border border-rose-500/30 rounded-lg space-y-3">
             <div className="text-sm font-medium text-rose-300">{error}</div>
             <button
@@ -329,23 +340,46 @@ export default function App() {
         )}
       </main>
 
-      {/* Pie sobrio de exportación global y descargo legal */}
-      <footer className="border-t border-slate-800 bg-[#090D16] py-3 px-6">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3 text-[11px] text-slate-500">
-          <span>Herramienta de investigación cuantitativa (t → t+1). No constituye asesoría financiera ni garantiza rendimientos futuros.</span>
-          <div className="flex flex-wrap items-center gap-4">
-            <button
-              type="button"
-              onClick={() => setLegalOpen(true)}
-              className="hover:text-slate-300 underline-offset-2 hover:underline cursor-pointer"
+      {/* Pie de exportación global, descargo legal y apoyo opcional */}
+      <footer className="w-full border-t border-slate-800 bg-[#090D16] py-5 px-4 sm:px-6">
+        <div className="max-w-[1440px] mx-auto space-y-4">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
+            <span className="text-xs text-slate-400">
+              Herramienta de investigación cuantitativa (t → t+1). No constituye asesoría financiera ni garantiza rendimientos futuros.
+            </span>
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setLegalOpen(true)}
+                className="text-xs sm:text-sm text-slate-300 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/50 hover:bg-slate-700/60 hover:text-white transition-colors cursor-pointer"
+              >
+                Aviso Legal, Riesgos y Privacidad
+              </button>
+              <a
+                href="/api/report/export?format=markdown"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-300 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/50 hover:bg-slate-700/60 hover:text-white transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" /> Informe MD
+              </a>
+              <a
+                href="/api/report/export?format=json"
+                className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-300 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/50 hover:bg-slate-700/60 hover:text-white transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" /> Informe JSON
+              </a>
+            </div>
+          </div>
+          <div className="pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+            <span className="text-xs sm:text-sm text-slate-300">
+              ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
+            </span>
+            <a
+              href="https://launch.o1.exchange/token/0x17b2e72f12afb24a01ef5ccd19af84bae22e1601?chain=8453"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center text-xs sm:text-sm font-medium text-emerald-300 px-3 py-1.5 rounded-md border border-emerald-500/45 bg-emerald-600/20 hover:bg-emerald-600/30 hover:text-white transition-colors whitespace-nowrap shrink-0"
             >
-              Aviso Legal, Riesgos y Privacidad
-            </button>
-            <a href="/api/report/export?format=markdown" className="inline-flex items-center gap-1 hover:text-slate-300">
-              <Download className="w-3 h-3" /> Informe MD
-            </a>
-            <a href="/api/report/export?format=json" className="inline-flex items-center gap-1 hover:text-slate-300">
-              <Download className="w-3 h-3" /> Informe JSON
+              Apoyar proyecto (Token en Base) ↗
             </a>
           </div>
         </div>
