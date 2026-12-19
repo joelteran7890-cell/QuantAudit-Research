@@ -180,7 +180,7 @@ export function DossierView({ strategies, selectedId, onSelectId, onSimulateInLa
 
       {/* Aviso de desempeño simulado */}
       <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/25 rounded-lg text-[11px] text-amber-200/90">
-        <strong>Simulación histórica (t → t+1):</strong> Las métricas netas, regresiones por régimen y trayectorias Monte Carlo reflejan pruebas estadísticas sobre series pasadas; no garantizan resultados futuros ni constituyen recomendación de inversión.
+        <strong>Desempeño hipotético / simulado (Regla CFTC 4.41):</strong> Las métricas netas, regresiones por régimen y trayectorias Monte Carlo reflejan pruebas estadísticas sobre series pasadas; no representan operativa real ni garantizan resultados futuros, y no constituyen recomendación de inversión.
       </div>
 
       {/* 23 Métricas completas */}

@@ -581,7 +581,7 @@ export function LiveEngineView({
           </div>
 
           <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/25 rounded-lg text-[11px] text-amber-200/90">
-            <strong>Desempeño hipotético / simulado:</strong> Los resultados históricos, métricas Walk-Forward y simulaciones Monte Carlo tienen fines exclusivamente estadísticos y educativos; no garantizan rendimientos futuros ni constituyen recomendación de inversión.
+            <strong>Desempeño hipotético / simulado (Regla CFTC 4.41):</strong> Estos resultados no representan operaciones reales; las simulaciones históricas, Walk-Forward y Monte Carlo se diseñan con beneficio de retrospectiva y pueden diferir sustancialmente del trading real. Fines exclusivamente educativos y estadísticos, sin asesoría financiera.
           </div>
 
           <div className="min-w-0 w-full p-5 bg-[#0F172A] border border-slate-800 rounded-lg">

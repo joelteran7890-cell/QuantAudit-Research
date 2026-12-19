@@ -20,7 +20,7 @@ const KEYS = {
   termuxBridgeUrl: 'qa_termux_bridge_url_v1',
 } as const;
 
-export const LEGAL_TERMS_VERSION = '2026-12-v1';
+export const LEGAL_TERMS_VERSION = '2026-12-v2';
 
 export const DEFAULT_WORKSPACE_MODULES: WorkspaceModule[] = [
   { id: 'mod_watchlist', type: 'live_watchlist', title: 'Monitor de Mercado en Vivo (OKX / Coinbase)', colSpan: 2, visible: true },

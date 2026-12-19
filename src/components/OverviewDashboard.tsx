@@ -129,9 +129,14 @@ export function OverviewDashboard({
 
       {/* Tarjeta compacta de apoyo opcional */}
       <div className="w-full border border-slate-700/80 bg-slate-900/70 rounded-lg px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-center sm:text-left">
-        <p className="text-sm text-slate-200">
-          ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
-        </p>
+        <div className="space-y-0.5">
+          <p className="text-sm text-slate-200">
+            ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
+          </p>
+          <p className="text-[11px] text-slate-400">
+            Enlace externo de terceros. Voluntario; no constituye inversión ni promesa de retorno (activo cripto de alto riesgo).
+          </p>
+        </div>
         <a
           href="https://launch.o1.exchange/token/0x17b2e72f12afb24a01ef5ccd19af84bae22e1601?chain=8453"
           target="_blank"

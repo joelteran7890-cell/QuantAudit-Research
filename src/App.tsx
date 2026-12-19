@@ -345,7 +345,7 @@ export default function App() {
         <div className="max-w-[1440px] mx-auto space-y-4">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-3 text-center lg:text-left">
             <span className="text-xs text-slate-400">
-              Herramienta de investigación cuantitativa (t → t+1). No constituye asesoría financiera ni garantiza rendimientos futuros.
+              Solo investigación cuantitativa (18+ · Regla CFTC 4.41). No es asesoría financiera ni garantiza rendimientos. Sin afiliación con exchanges ni terceros nombrados.
             </span>
             <div className="flex flex-wrap items-center justify-center gap-2.5">
               <button
@@ -353,7 +353,7 @@ export default function App() {
                 onClick={() => setLegalOpen(true)}
                 className="text-xs sm:text-sm text-slate-300 px-3 py-1.5 rounded-md border border-slate-700/70 bg-slate-800/50 hover:bg-slate-700/60 hover:text-white transition-colors cursor-pointer"
               >
-                Aviso Legal, Riesgos y Privacidad
+                Términos, Riesgos y Privacidad
               </button>
               <a
                 href="/api/report/export?format=markdown"
@@ -370,9 +370,14 @@ export default function App() {
             </div>
           </div>
           <div className="pt-3 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
-            <span className="text-xs sm:text-sm text-slate-300">
-              ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
-            </span>
+            <div className="space-y-0.5">
+              <span className="block text-xs sm:text-sm text-slate-300">
+                ¿Te resulta útil QuantAudit Research? Puedes apoyar su desarrollo de forma opcional con el token del proyecto.
+              </span>
+              <span className="block text-[11px] text-slate-500">
+                Enlace externo de terceros · Voluntario · Sin derechos financieros ni promesa de retorno · Alto riesgo de pérdida.
+              </span>
+            </div>
             <a
               href="https://launch.o1.exchange/token/0x17b2e72f12afb24a01ef5ccd19af84bae22e1601?chain=8453"
               target="_blank"

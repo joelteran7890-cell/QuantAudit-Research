@@ -120,7 +120,7 @@ export function RankingView({ overview, onSelectStrategy }: RankingViewProps) {
       </div>
 
       <div className="px-4 py-2.5 bg-amber-500/10 border border-amber-500/25 rounded-lg text-[11px] text-amber-200/90">
-        <strong>Desempeño hipotético auditado:</strong> El ranking global y los portafolios combinados provienen de simulaciones históricas retrospectivas con costes modelados; su finalidad es exclusivamente de investigación cuantitativa, sin constituir asesoría financiera.
+        <strong>Desempeño hipotético / simulado (Regla CFTC 4.41):</strong> El ranking global y los portafolios combinados provienen de simulaciones históricas retrospectivas con costes modelados; no representan operativa real ni garantizan resultados futuros. Solo investigación cuantitativa, sin asesoría financiera.
       </div>
 
       <div className="min-w-0 w-full bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">

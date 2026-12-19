@@ -338,7 +338,7 @@ export function TermuxBotView({ universe, onNotify }: TermuxBotViewProps) {
     updateConfig(next);
     setSimSymbol(next.symbols[0] || 'BTCUSDT');
     setSimTimeframe(next.timeframe);
-    onNotify?.('Configuración restablecida al valor base seguro (PAPER_SIGNAL).');
+    onNotify?.('Configuración restablecida al modo base PAPER_SIGNAL (sin envío de órdenes).');
   };
 
   const updateStrategySlot = (
@@ -1712,7 +1712,7 @@ tail -f ~/bot_matriz_v5/bot_v5_live.log
                 </div>
 
                 <p className="text-[11px] text-slate-500">
-                  Aviso: Simulación histórica hipotética con fines de investigación. Resultados pasados no garantizan rendimientos futuros. Valida siempre en PAPER_SIGNAL o BINANCE_DEMO_TESTNET antes de considerar ejecución real.
+                  <strong>Aviso (Regla CFTC 4.41):</strong> Simulación histórica hipotética con fines exclusivamente de investigación; no representa operaciones reales ni garantiza rendimientos futuros. Los costes, la liquidez y la latencia reales pueden generar pérdidas sustancialmente mayores. Valida siempre en PAPER_SIGNAL o BINANCE_DEMO_TESTNET.
                 </p>
               </div>
             )}
@@ -2133,7 +2133,7 @@ tail -f ~/bot_matriz_v5/bot_v5_live.log
               <div>
                 <h2 className="text-sm font-semibold text-slate-100">Puente Remoto Opcional (Termux API)</h2>
                 <p className="text-xs text-slate-400">
-                  Si no habilitas un puente HTTP en Termux, el modo offline (exportar/importar JSON) funciona al 100%.
+                  Si no habilitas un puente HTTP en Termux, el modo offline (exportar/importar JSON) funciona sin conexión al puente.
                 </p>
               </div>
               <span
@@ -2315,7 +2315,7 @@ tail -f ~/bot_matriz_v5/bot_v5_live.log
               <div className="space-y-1">
                 <h3 className="text-base font-semibold text-slate-100">Confirmar desbloqueo BINANCE_LIVE</h3>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Al confirmar, el JSON exportado establecerá <code className="text-rose-300">mode: "BINANCE_LIVE"</code> y <code className="text-rose-300">allow_live_orders: true</code>. El bot base solo registra señales y alertas a menos que añadas ejecución real en Termux.
+                  Al confirmar, el JSON exportado establecerá <code className="text-rose-300">mode: "BINANCE_LIVE"</code> y <code className="text-rose-300">allow_live_orders: true</code>. El bot base solo registra señales y alertas a menos que añadas ejecución real en Termux. Eres el único responsable de tus claves, pérdidas patrimoniales, cumplimiento legal local y términos de tu exchange.
                 </p>
               </div>
             </div>

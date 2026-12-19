@@ -8,7 +8,7 @@ interface ManualModalProps {
 const GLOSSARY: { term: string; desc: string }[] = [
   {
     term: 'Causalidad Estricta (t → t+1)',
-    desc: 'Toda señal calculada al cierre de la vela t se ejecuta exclusivamente en t+1. Garantiza cero look-ahead bias.',
+    desc: 'Toda señal calculada al cierre de la vela t se evalúa exclusivamente en t+1. Diseñado para evitar look-ahead bias en las simulaciones.',
   },
   {
     term: 'DSR (Deflated Sharpe Ratio)',
@@ -72,7 +72,7 @@ export function ManualModal({ open, onClose }: ManualModalProps) {
               Integridad de Datos y Cero Simulación Inventada
             </div>
             <p className="text-slate-400">
-              Todas las series históricas provienen de Binance Vision (Spot, Futuros USD-M y Funding Rates cada 8h) y velas públicas de OKX. Los precios en tiempo real provienen directamente de OKX Spot, Coinbase Exchange y Kraken Spot. No existen métricas sintéticas, órdenes simuladas ni datos inventados.
+              Las series históricas de precios provienen de feeds públicos (Binance Vision y OKX), y las cotizaciones en tiempo real de OKX Spot, Coinbase Exchange y Kraken Spot. Las operaciones mostradas en los backtests son <strong className="text-slate-200">simulaciones históricas hipotéticas</strong> sobre precios pasados (no órdenes reales ni garantías de rendimiento futuro; Regla CFTC 4.41).
             </p>
           </div>
 

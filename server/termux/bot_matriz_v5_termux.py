@@ -1,3 +1,15 @@
+"""
+AVISO LEGAL Y EXENCIÓN DE RESPONSABILIDAD — QuantAudit Research (Runner Termux)
+
+1. Solo fines educativos, de investigación estadística y pruebas en entorno local.
+   No constituye asesoría financiera, legal o fiscal ni recomendación de inversión.
+2. El software se entrega "TAL CUAL" ("AS IS"), sin garantías de ningún tipo
+   (ni de rentabilidad, precisión continua o idoneidad comercial).
+3. El usuario ejecuta este script bajo su propia cuenta y riesgo en su dispositivo
+   y asume plena responsabilidad por sus credenciales .env, permisos de API,
+   cumplimiento de los términos de su exchange y leyes locales.
+4. No afiliado, patrocinado ni respaldado por Binance, Telegram ni Termux.
+"""
 from datetime import datetime, timezone
 import csv
 import hashlib
